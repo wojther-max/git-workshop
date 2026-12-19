@@ -1,0 +1,16 @@
+<section id="undo">
+<div class="head">
+<p class="eyebrow">Fixing mistakes</p>
+<h2>“Oops” has a command</h2>
+</div>
+<table class="t rise" style="font-size:32px;">
+<tr><th style="width:55%;">When…</th><th>Run</th></tr>
+<tr><td>I broke a file and want the last commit back</td><td><b>git restore greet.py</b></td></tr>
+<tr><td>I staged something by mistake</td><td><b>git restore --staged greet.py</b></td></tr>
+<tr><td>A file should never be tracked</td><td>add it to <b>.gitignore</b></td></tr>
+<tr><td>I want to see an older version</td><td><b>git show HEAD~1</b></td></tr>
+<tr><td>I don’t know what state I’m in</td><td><b>git status</b></td></tr>
+</table>
+<p class="soft rise" style="--i:1;">Uncommitted changes you <b>restore</b> are gone for good. Committed work is almost never lost.</p>
+<aside>Demo: delete half of greet.py, run it (broken), git restore, run it again (works). Then stage a TODO line and unstage it with restore --staged.</aside>
+</section>

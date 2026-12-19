@@ -1,0 +1,24 @@
+<section id="try1" class="dark">
+<div class="head">
+<p class="eyebrow">Your turn · 3 minutes</p>
+<h2>Make your first commit</h2>
+</div>
+<div class="row grow">
+<pre class="code" style="width:1000px;box-sizing:border-box;">mkdir my-greeter
+cd my-greeter
+git init
+# create greet.py in your editor
+git status
+git add greet.py
+git status
+git commit -m "Add greeting script"
+git log</pre>
+<div class="col grow" style="gap:32px;">
+<h3>Stuck?</h3>
+<p class="soft">“Please tell me who you are” → set <b>user.name</b> and <b>user.email</b></p>
+<p class="soft">An editor opened → you forgot <b>-m</b></p>
+<p class="soft">“Not a git repository” → <b>cd my-greeter</b></p>
+</div>
+</div>
+<aside>Walk around the room. Most common problems: missing user.name or user.email, a commit without -m that opens vim (type :wq and Enter), running commands outside the folder.</aside>
+</section>

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Git basics workshop</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap">
+<style>
+:root {
+  --dark: #15202E;
+  --light: #F7F5EF;
+  --paper: #ECE7DC;
+  --accent: #C2410C;
+  --accent-hi: #FF8A5B;
+  --ink: #15202E;
+  --soft: #4A5568;
+  --soft-dark: #C9D3DE;
+  --code-bg: #1E2A3A;
+  --code-ink: #E6EDF3;
+  --good: #1F7A4D;
+  --bad: #B42318;
+}
+
+body { font-family: 'Inter', Arial, sans-serif; color: var(--ink); }
+
+section {
+  padding: 128px;
+  background: var(--light);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  box-sizing: border-box;
+}
+section.dark { background: var(--dark); color: var(--light); }
+section.accent { background: var(--accent); color: #FBF7F2; }
+
+h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; margin: 0; }
+h1 { font-size: 120px; font-weight: 700; line-height: 1.05; }
+h2 { font-size: 72px; font-weight: 700; line-height: 1.1; }
+h3 { font-size: 44px; font-weight: 600; line-height: 1.15; }
+p { font-size: 32px; line-height: 1.4; margin: 0; }
+
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); }
+.dark .eyebrow { color: var(--accent-hi); }
+.accent .eyebrow { color: #FBF7F2; }
+.head { display: flex; flex-direction: column; gap: 16px; }
+.lead { font-size: 44px; line-height: 1.3; }
+.soft { color: var(--soft); }
+.dark .soft { color: var(--soft-dark); }
+.small { font-size: 24px; }
+
+.mono { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+pre.code {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 32px;
+  line-height: 1.5;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  padding: 40px 48px;
+  border-radius: 16px;
+  margin: 0;
+}
+pre.code.sm { font-size: 28px; }
+
+/* layout helpers */
+.row { display: flex; flex-direction: row; gap: 48px; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.grow { flex: 1; }
+.center { align-items: center; }
+
+/* cards */
+.cards { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 32px; }
+.card { background: var(--paper); border-radius: 20px; padding: 40px; display: flex; flex-direction: column; gap: 16px; }
+.card .num { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; font-weight: 700; color: var(--accent); }
+.card .desc { font-size: 28px; color: var(--soft); line-height: 1.35; }
+.dark .card { background: var(--code-bg); }
+.dark .card .desc { color: var(--soft-dark); }
+
+/* three areas diagram */
+.areas { display: flex; flex-direction: row; align-items: stretch; }
+.area { width: 400px; background: var(--paper); border-radius: 20px; padding: 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; }
+.area.repo { background: var(--dark); color: var(--light); }
+.area.repo .desc { color: var(--soft-dark); }
+.area .desc { font-size: 28px; color: var(--soft); line-height: 1.35; }
+.step { width: 232px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.step .cmd { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 28px; font-weight: 700; color: var(--accent); }
+.step x-shape { width: 120px; height: 56px; background: var(--accent); }
+
+/* chips for the loop */
+.chips { display: flex; flex-direction: row; align-items: center; gap: 32px; }
+.chip { background: var(--dark); color: var(--light); border-radius: 20px; padding: 32px 48px; display: flex; flex-direction: column; gap: 8px; }
+.chip .cmd { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 44px; font-weight: 700; color: var(--accent-hi); }
+.chip .desc { font-size: 24px; color: var(--soft-dark); }
+.chips x-shape { width: 80px; height: 40px; background: var(--accent); }
+
+/* good vs bad */
+.verdict { font-size: 24px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; }
+.verdict.bad { color: var(--bad); }
+.verdict.good { color: var(--good); }
+.msg { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 32px; background: var(--paper); border-radius: 12px; padding: 16px 28px; }
+.msg.badmsg { border-left: 8px solid var(--bad); }
+.msg.goodmsg { border-left: 8px solid var(--good); }
+
+/* tables */
+table.t { font-size: 28px; color: var(--ink); width: 100%; }
+table.t th { font-weight: 600; color: var(--soft); text-align: left; }
+.dark table.t { color: var(--light); }
+
+/* branch graph */
+.graph { position: relative; width: 1664px; height: 400px; }
+.graph .lbl { position: absolute; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 28px; font-weight: 700; width: 400px; }
+.graph .lbl.main { color: var(--ink); }
+.graph .lbl.feat { color: var(--accent); }
+
+/* motion: staged arrival */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise { animation: rise 500ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+
+
+html, body { margin: 0; height: 100%; background: #0B1017; overflow: hidden; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; }
+#stage > section { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; display: none; }
+#stage > section.current { display: flex; }
+section > aside { display: none; }
+#bar { position: fixed; right: 16px; bottom: 12px; font: 14px Arial, sans-serif; color: #8A96A3; }
+#notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 30%; overflow: auto; display: none;
+         background: rgba(11,16,23,.94); color: #E6EDF3; font: 18px/1.5 Arial, sans-serif; padding: 16px 24px; }
+body.show-notes #notes { display: block; }
+
+/* the deck's custom shapes, drawn with plain CSS */
+x-shape { display: block; flex: none; }
+x-shape[kind="arrow-right"] { clip-path: polygon(0 30%, 60% 30%, 60% 0, 100% 50%, 60% 100%, 60% 70%, 0 70%); }
+x-shape[kind="arrow-left"]  { clip-path: polygon(100% 30%, 40% 30%, 40% 0, 0 50%, 40% 100%, 40% 70%, 100% 70%); }
+x-shape[kind="ellipse"] { border-radius: 50%; }
+
+@page { size: 1920px 1080px; margin: 0; }
+@media print {
+  html, body { overflow: visible; height: auto; background: none; }
+  #stage { position: static; transform: none !important; width: auto; height: auto; }
+  #stage > section { position: relative; display: flex !important; break-after: page; }
+  #bar, #notes { display: none !important; }
+  * { animation: none !important; }
+}
+
+</style>
+</head>
+<body>
+<div id="stage">
+<section id="cover" class="dark" style="justify-content:center;">
+<div class="head">
+<p class="eyebrow">Git &amp; GitHub workshop · Part 1</p>
+<h1>Git basics</h1>
+<p class="lead soft">Save points for your code</p>
+</div>
+<svg aria-label="" width="1664" height="80" viewBox="0 0 1664 80" style="width:1664px;height:80px;">
+<line x1="0" y1="40" x2="1664" y2="40" stroke="#33445A" stroke-width="6"/>
+<circle cx="80" cy="40" r="20" fill="#FF8A5B"/>
+<circle cx="380" cy="40" r="20" fill="#FF8A5B"/>
+<circle cx="680" cy="40" r="20" fill="#FF8A5B"/>
+<circle cx="980" cy="40" r="20" fill="#C9D3DE"/>
+<circle cx="1280" cy="40" r="20" fill="#C9D3DE"/>
+<circle cx="1580" cy="40" r="20" fill="#C9D3DE"/>
+</svg>
+<aside>Welcome. In the next 35 minutes we learn git on our own laptop: save points, history, undoing mistakes and branches. After that, we take it to GitHub.</aside>
+</section>
+<section id="problem">
+<div class="head">
+<p class="eyebrow">Why git</p>
+<h2>Sound familiar?</h2>
+</div>
+<div class="row grow center">
+<pre class="code rise" style="width:820px;box-sizing:border-box;">greet.py
+greet_v2.py
+greet_final.py
+greet_final_REALLY.py
+greet_final_REALLY_fixed.py</pre>
+<div class="col grow" style="gap:40px;">
+<p class="lead rise" style="--i:1;">Which one works?</p>
+<p class="lead rise" style="--i:2;">What changed between them?</p>
+<p class="lead rise" style="--i:3;">Who changed it, and why?</p>
+<p class="soft rise" style="--i:4;">Git answers all three, for every file, forever.</p>
+</div>
+</div>
+<aside>Ask: who has a folder like this? Hands up. Git replaces this with one file and a full history of every change: what changed, who changed it, when and why.</aside>
+</section>
+<section id="commit">
+<div class="head">
+<p class="eyebrow">Why git</p>
+<h2>A commit is a save point</h2>
+</div>
+<div class="cards">
+<div class="card rise"><p class="num">Snapshot</p><p class="desc">Your tracked files, exactly as they were</p></div>
+<div class="card rise" style="--i:1;"><p class="num">Message</p><p class="desc">Why you made the change</p></div>
+<div class="card rise" style="--i:2;"><p class="num">Author</p><p class="desc">Who made it</p></div>
+<div class="card rise" style="--i:3;"><p class="num">Time</p><p class="desc">When it happened</p></div>
+</div>
+<div class="row center rise" style="--i:4;gap:32px;">
+<p class="msg mono">4b66c14</p>
+<p class="soft">Every commit gets a unique ID, so you can always go back to it.</p>
+</div>
+<aside>Compare it to a save point in a game: you can always return to it. Each commit stores the snapshot plus a message, author and time. The short hex string is its ID.</aside>
+</section>
+<section id="areas">
+<div class="head">
+<p class="eyebrow">The basic loop</p>
+<h2>The three areas</h2>
+</div>
+<div class="areas">
+<div class="area rise"><h3>Working directory</h3><p class="desc">Your files, as you edit them</p></div>
+<div class="step rise" style="--i:1;"><p class="cmd">git add</p><x-shape kind="arrow-right"></x-shape></div>
+<div class="area rise" style="--i:2;"><h3>Staging area</h3><p class="desc">The “waiting room” for your next commit</p></div>
+<div class="step rise" style="--i:3;"><p class="cmd">git commit</p><x-shape kind="arrow-right"></x-shape></div>
+<div class="area repo rise" style="--i:4;"><h3>Repository</h3><p class="desc">The history of all your save points</p></div>
+</div>
+<p class="lead soft rise" style="--i:5;">You choose <b>what</b> goes into the next save point. That’s what staging is for.</p>
+<aside>The most important picture of the day. Keep coming back to it. git add moves a change into the waiting room; git commit turns everything in the waiting room into a save point. git status tells you which area each file is in.</aside>
+</section>
+<section id="loop">
+<div class="head">
+<p class="eyebrow">The basic loop</p>
+<h2>Your everyday loop</h2>
+</div>
+<div class="chips">
+<div class="chip rise"><p class="cmd">status</p><p class="desc">What changed?</p></div>
+<x-shape kind="arrow-right" class="rise" style="--i:1;"></x-shape>
+<div class="chip rise" style="--i:2;"><p class="cmd">add</p><p class="desc">Pick what to save</p></div>
+<x-shape kind="arrow-right" class="rise" style="--i:3;"></x-shape>
+<div class="chip rise" style="--i:4;"><p class="cmd">commit</p><p class="desc">Make the save point</p></div>
+</div>
+<div class="row" style="gap:64px;">
+<div class="col grow rise" style="--i:5;">
+<h3>Look back</h3>
+<p class="soft"><b>git diff</b>: changes not yet staged<br><b>git log --oneline</b>: the history<br><b>git show HEAD~1</b>: one earlier commit</p>
+</div>
+<div class="col grow rise" style="--i:6;">
+<h3>Golden rule</h3>
+<p class="soft">Run <b>git status</b> after every command. It always tells you where you are and what to do next.</p>
+</div>
+</div>
+<aside>Demo: edit greet.py to ask for the name with input(). Show git diff, then add, then diff again (empty!), then diff --staged, then commit and git lg.</aside>
+</section>
+<section id="try1" class="dark">
+<div class="head">
+<p class="eyebrow">Your turn · 3 minutes</p>
+<h2>Make your first commit</h2>
+</div>
+<div class="row grow">
+<pre class="code" style="width:1000px;box-sizing:border-box;">mkdir my-greeter
+cd my-greeter
+git init
+# create greet.py in your editor
+git status
+git add greet.py
+git status
+git commit -m "Add greeting script"
+git log</pre>
+<div class="col grow" style="gap:32px;">
+<h3>Stuck?</h3>
+<p class="soft">“Please tell me who you are” → set <b>user.name</b> and <b>user.email</b></p>
+<p class="soft">An editor opened → you forgot <b>-m</b></p>
+<p class="soft">“Not a git repository” → <b>cd my-greeter</b></p>
+</div>
+</div>
+<aside>Walk around the room. Most common problems: missing user.name or user.email, a commit without -m that opens vim (type :wq and Enter), running commands outside the folder.</aside>
+</section>
+<section id="messages">
+<div class="head">
+<p class="eyebrow">The basic loop</p>
+<h2>Write messages for future you</h2>
+</div>
+<div class="row">
+<div class="col grow rise">
+<p class="verdict bad">− Bad</p>
+<p class="msg badmsg">fix</p>
+<p class="msg badmsg">stuff</p>
+<p class="msg badmsg">asdf</p>
+<p class="msg badmsg">final changes</p>
+</div>
+<div class="col grow rise" style="--i:1;">
+<p class="verdict good">+ Good</p>
+<p class="msg goodmsg">Ask user for their name</p>
+<p class="msg goodmsg">Ignore secrets and Python cache</p>
+<p class="msg goodmsg">Fix crash when name is empty</p>
+<p class="msg goodmsg">Add farewell message</p>
+</div>
+</div>
+<p class="lead soft rise" style="--i:2;">Rule of thumb: finish the sentence <b>“This commit will…”</b></p>
+<aside>In six months, “fix” tells you nothing. A good message says what the commit does, written as an instruction: “Ask user for their name”.</aside>
+</section>
+<section id="undo">
+<div class="head">
+<p class="eyebrow">Fixing mistakes</p>
+<h2>“Oops” has a command</h2>
+</div>
+<table class="t rise" style="font-size:32px;">
+<tr><th style="width:55%;">When…</th><th>Run</th></tr>
+<tr><td>I broke a file and want the last commit back</td><td><b>git restore greet.py</b></td></tr>
+<tr><td>I staged something by mistake</td><td><b>git restore --staged greet.py</b></td></tr>
+<tr><td>A file should never be tracked</td><td>add it to <b>.gitignore</b></td></tr>
+<tr><td>I want to see an older version</td><td><b>git show HEAD~1</b></td></tr>
+<tr><td>I don’t know what state I’m in</td><td><b>git status</b></td></tr>
+</table>
+<p class="soft rise" style="--i:1;">Uncommitted changes you <b>restore</b> are gone for good. Committed work is almost never lost.</p>
+<aside>Demo: delete half of greet.py, run it (broken), git restore, run it again (works). Then stage a TODO line and unstage it with restore --staged.</aside>
+</section>
+<section id="secrets" class="accent" style="justify-content:center;">
+<p class="eyebrow">Keep secrets out</p>
+<h1 style="font-size:96px;width:1500px;">Once a secret is pushed, consider it leaked.</h1>
+<div class="row center" style="gap:48px;">
+<pre class="code" style="width:520px;box-sizing:border-box;"># .gitignore
+.env
+__pycache__/</pre>
+<p class="lead" style="width:1000px;">List files git should ignore <b>before</b> your first commit.</p>
+</div>
+<aside>Demo: create .env with an API key, git status shows it, add .gitignore, git status no longer shows .env. Commit the .gitignore. Removing a secret from history later is painful, and once it's on GitHub, bots find it within minutes.</aside>
+</section>
+<section id="branches">
+<div class="head">
+<p class="eyebrow">Branches</p>
+<h2>A branch is a parallel line of work</h2>
+</div>
+<div class="graph rise">
+<svg aria-label="Commit graph: main has three commits, a feature branch splits off with two commits, then merges back into main" width="1664" height="400" viewBox="0 0 1664 400" style="position:absolute;left:0;top:0;width:1664px;height:400px;">
+<path d="M40 280 H1624" stroke="#15202E" stroke-width="8" fill="none"/>
+<path d="M600 280 C700 280 720 100 840 100 H1080 C1200 100 1220 280 1320 280" stroke="#C2410C" stroke-width="8" fill="none"/>
+<circle cx="120" cy="280" r="24" fill="#15202E"/>
+<circle cx="360" cy="280" r="24" fill="#15202E"/>
+<circle cx="600" cy="280" r="24" fill="#15202E"/>
+<circle cx="840" cy="100" r="24" fill="#C2410C"/>
+<circle cx="1080" cy="100" r="24" fill="#C2410C"/>
+<circle cx="1320" cy="280" r="30" fill="#F7F5EF" stroke="#15202E" stroke-width="8"/>
+<circle cx="1560" cy="280" r="24" fill="#15202E"/>
+</svg>
+<p class="lbl main" style="left:40px;top:326px;">main</p>
+<p class="lbl feat" style="left:760px;top:16px;">feature/farewell</p>
+<p class="lbl main" style="left:1240px;top:326px;width:200px;">merge</p>
+</div>
+<p class="lead soft rise" style="--i:1;">Experiment on a branch. <b>main</b> stays safe until you <b>merge</b>.</p>
+<aside>Demo: git switch -c feature/farewell, add the farewell function, commit. Switch to main and watch the code disappear in the editor. Switch back, it's there. Then git switch main and git merge feature/farewell.</aside>
+</section>
+<section id="conflict">
+<div class="head">
+<p class="eyebrow">Branches</p>
+<h2>A conflict is a question, not an error</h2>
+</div>
+<div class="row grow" style="gap:56px;">
+<pre class="code sm rise" style="width:1040px;box-sizing:border-box;">def greet(name):
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+    return f"Hi, {name}!"
+=======
+    return f"Hello, {name}! Welcome to the workshop."
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/welcome</pre>
+<div class="col grow rise" style="--i:1;gap:28px;">
+<p><b>Top:</b> your branch (HEAD)</p>
+<p><b>Bottom:</b> the incoming branch</p>
+<p class="soft">1. Edit to the version you want, and delete the markers</p>
+<p class="soft">2. Check that it still runs</p>
+<p class="soft">3. <b>git add</b>, then <b>git commit</b></p>
+</div>
+</div>
+<aside>Demo: on feature/welcome change line 2 to add the workshop welcome and commit. On main change the same line to "Hi" and commit. git merge feature/welcome gives a CONFLICT. Show git status, open the file, explain the markers, resolve to "Hi, {name}! Welcome to the workshop.", run python greet.py, then add and commit. git lg shows the two lines joining. Fallback: ./reset-demo.sh 6.</aside>
+</section>
+<section id="cheatsheet">
+<div class="head">
+<p class="eyebrow">Recap</p>
+<h2>Cheat sheet</h2>
+</div>
+<table class="t">
+<tr><th style="width:44%;">Command</th><th>What it does</th></tr>
+<tr><td><b>git status</b></td><td>Where am I, what changed? Run it constantly</td></tr>
+<tr><td><b>git add &lt;file&gt;</b></td><td>Put a change in the waiting room</td></tr>
+<tr><td><b>git commit -m "…"</b></td><td>Create a save point</td></tr>
+<tr><td><b>git log --oneline</b></td><td>Show the history</td></tr>
+<tr><td><b>git diff</b></td><td>Show what changed, not yet staged</td></tr>
+<tr><td><b>git restore &lt;file&gt;</b></td><td>Throw away uncommitted changes</td></tr>
+<tr><td><b>git switch -c &lt;name&gt;</b></td><td>Create a branch and switch to it</td></tr>
+<tr><td><b>git merge &lt;branch&gt;</b></td><td>Bring a branch’s work into this one</td></tr>
+</table>
+<aside>These eight commands cover about 90% of daily work. There's more (rebase, stash, reset), but you don't need it yet.</aside>
+</section>
+<section id="next" class="dark" style="justify-content:center;">
+<p class="eyebrow">Next · Part 2</p>
+<h1>From your laptop to GitHub</h1>
+<p class="lead soft" style="width:1300px;">So far everything lives only on your machine. Next we share it and work as a team: issues, pull requests, reviews and automated checks.</p>
+<aside>Bridge to Part 2. Questions so far?</aside>
+</section>
+</div>
+<div id="bar"></div>
+<div id="notes"></div>
+<script>
+const slides = [...document.querySelectorAll('#stage > section')];
+const stage = document.getElementById('stage'), bar = document.getElementById('bar'), notes = document.getElementById('notes');
+let i = 0;
+function fit() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  stage.style.transform = `scale(${s}) translate(-50%, -50%)`;
+}
+function go(n) {
+  i = Math.max(0, Math.min(slides.length - 1, n));
+  slides.forEach((el, k) => el.classList.toggle('current', k === i));
+  bar.textContent = `${i + 1} / ${slides.length}`;
+  const aside = slides[i].querySelector('aside');
+  notes.textContent = aside ? aside.textContent : '(no notes)';
+  history.replaceState(null, '', '#' + (i + 1));
+}
+addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) go(i + 1);
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) go(i - 1);
+  else if (e.key === 'Home') go(0);
+  else if (e.key === 'End') go(slides.length - 1);
+  else if (e.key.toLowerCase() === 'n') document.body.classList.toggle('show-notes');
+});
+addEventListener('click', e => go(e.clientX < innerWidth / 3 ? i - 1 : i + 1));
+addEventListener('resize', fit);
+fit();
+go((parseInt(location.hash.slice(1), 10) || 1) - 1);
+</script>
+</body>
+</html>

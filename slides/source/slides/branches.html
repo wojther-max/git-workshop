@@ -1,0 +1,24 @@
+<section id="branches">
+<div class="head">
+<p class="eyebrow">Branches</p>
+<h2>A branch is a parallel line of work</h2>
+</div>
+<div class="graph rise">
+<svg aria-label="Commit graph: main has three commits, a feature branch splits off with two commits, then merges back into main" width="1664" height="400" viewBox="0 0 1664 400" style="position:absolute;left:0;top:0;width:1664px;height:400px;">
+<path d="M40 280 H1624" stroke="#15202E" stroke-width="8" fill="none"/>
+<path d="M600 280 C700 280 720 100 840 100 H1080 C1200 100 1220 280 1320 280" stroke="#C2410C" stroke-width="8" fill="none"/>
+<circle cx="120" cy="280" r="24" fill="#15202E"/>
+<circle cx="360" cy="280" r="24" fill="#15202E"/>
+<circle cx="600" cy="280" r="24" fill="#15202E"/>
+<circle cx="840" cy="100" r="24" fill="#C2410C"/>
+<circle cx="1080" cy="100" r="24" fill="#C2410C"/>
+<circle cx="1320" cy="280" r="30" fill="#F7F5EF" stroke="#15202E" stroke-width="8"/>
+<circle cx="1560" cy="280" r="24" fill="#15202E"/>
+</svg>
+<p class="lbl main" style="left:40px;top:326px;">main</p>
+<p class="lbl feat" style="left:760px;top:16px;">feature/farewell</p>
+<p class="lbl main" style="left:1240px;top:326px;width:200px;">merge</p>
+</div>
+<p class="lead soft rise" style="--i:1;">Experiment on a branch. <b>main</b> stays safe until you <b>merge</b>.</p>
+<aside>Demo: git switch -c feature/farewell, add the farewell function, commit. Switch to main and watch the code disappear in the editor. Switch back, it's there. Then git switch main and git merge feature/farewell.</aside>
+</section>

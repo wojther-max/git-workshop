@@ -16,8 +16,11 @@ in Part 2 a √ button goes through issue → branch → pull request → CI →
 | `protect-main.sh` | Backup: creates the "Protect main" ruleset with `gh` (prep only) |
 | `snapshots/` | Every version of the demo code, tests, CI workflow and README, to copy during the demo |
 | `starter/` | The first version of the calculator, handed to students before class |
+| `slides/git-basics-slides.pdf` | **The Part 1 slides as a PDF** (opens right on GitHub) |
+| `slides/index.html` | The same slides as a presentation: open in a browser, ← → to move, N for speaker notes |
+| `slides/source/` + `build.py` | The deck's source files as downloaded from claude.ai; `python slides/build.py` rebuilds `index.html` |
 
-Slides: https://claude.ai/artifact/6oJpZMu3J4xSgYxmHvBoBc
+Slides: [`slides/git-basics-slides.pdf`](slides/git-basics-slides.pdf) (editable original on claude.ai: https://claude.ai/artifact/6oJpZMu3J4xSgYxmHvBoBc, owner only)
 
 ## Quick start
 

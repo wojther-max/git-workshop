@@ -1,0 +1,24 @@
+<section id="loop">
+<div class="head">
+<p class="eyebrow">The basic loop</p>
+<h2>Your everyday loop</h2>
+</div>
+<div class="chips">
+<div class="chip rise"><p class="cmd">status</p><p class="desc">What changed?</p></div>
+<x-shape kind="arrow-right" class="rise" style="--i:1;"></x-shape>
+<div class="chip rise" style="--i:2;"><p class="cmd">add</p><p class="desc">Pick what to save</p></div>
+<x-shape kind="arrow-right" class="rise" style="--i:3;"></x-shape>
+<div class="chip rise" style="--i:4;"><p class="cmd">commit</p><p class="desc">Make the save point</p></div>
+</div>
+<div class="row" style="gap:64px;">
+<div class="col grow rise" style="--i:5;">
+<h3>Look back</h3>
+<p class="soft"><b>git diff</b>: changes not yet staged<br><b>git log --oneline</b>: the history<br><b>git show HEAD~1</b>: one earlier commit</p>
+</div>
+<div class="col grow rise" style="--i:6;">
+<h3>Golden rule</h3>
+<p class="soft">Run <b>git status</b> after every command. It always tells you where you are and what to do next.</p>
+</div>
+</div>
+<aside>Demo: edit greet.py to ask for the name with input(). Show git diff, then add, then diff again (empty!), then diff --staged, then commit and git lg.</aside>
+</section>
