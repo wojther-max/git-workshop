@@ -1,0 +1,21 @@
+<section id="redgreen">
+<div class="head">
+<p class="eyebrow">Steps 2–4 · Branch, pull request, CI</p>
+<h2>Tests first: red, then green</h2>
+</div>
+<div class="row">
+<div class="status fail rise" style="flex:1;">
+<p class="verdict">Commit 1 · the tests</p>
+<p class="state">✗ 2 failed</p>
+<p class="desc">calc has no attribute ‘sqrt’ yet.<br>The Merge button is blocked.</p>
+</div>
+<div class="status ok rise" style="flex:1;--i:1;">
+<p class="verdict">Commit 2 · the code</p>
+<p class="state">✓ All passed</p>
+<p class="desc">√ is in the free place on the keypad.<br>The Merge button unlocks.</p>
+</div>
+</div>
+<pre class="code sm rise" style="--i:2;">git switch -c feature/1-sqrt
+git push -u origin feature/1-sqrt     →  Compare &amp; pull request  →  “Closes #1”</pre>
+<aside>Copy snapshots/test_calc-v2.py, run pytest locally (2 failed), commit, push, open the PR from the yellow banner with description Closes #1. CI goes red: click Details. Then copy calc-v3.py and app-v4.py, run the app (16 √ = 4), commit, push. CI turns green. Red is good news: CI caught it before main.</aside>
+</section>

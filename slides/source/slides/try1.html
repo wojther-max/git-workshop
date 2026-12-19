@@ -4,21 +4,23 @@
 <h2>Make your first commit</h2>
 </div>
 <div class="row grow">
-<pre class="code" style="width:1000px;box-sizing:border-box;">mkdir my-greeter
-cd my-greeter
+<pre class="code" style="width:1000px;box-sizing:border-box;">mkdir my-calculator
+cd my-calculator
 git init
-# create greet.py in your editor
+# copy calc.py and app.py from starter/
+python app.py
 git status
-git add greet.py
+git add calc.py app.py
 git status
-git commit -m "Add greeting script"
+git commit -m "Add basic calculator"
 git log</pre>
 <div class="col grow" style="gap:32px;">
 <h3>Stuck?</h3>
 <p class="soft">“Please tell me who you are” → set <b>user.name</b> and <b>user.email</b></p>
 <p class="soft">An editor opened → you forgot <b>-m</b></p>
-<p class="soft">“Not a git repository” → <b>cd my-greeter</b></p>
+<p class="soft">“Not a git repository” → <b>cd my-calculator</b></p>
+<p class="soft">No window → install tkinter (Linux: <b>python3-tk</b>)</p>
 </div>
 </div>
-<aside>Walk around the room. Most common problems: missing user.name or user.email, a commit without -m that opens vim (type :wq and Enter), running commands outside the folder.</aside>
+<aside>Walk around the room. Most common problems: missing user.name or user.email, a commit without -m that opens vim (type :wq and Enter), running commands outside the folder, tkinter missing on Linux.</aside>
 </section>

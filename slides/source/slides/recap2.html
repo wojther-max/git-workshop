@@ -1,0 +1,19 @@
+<section id="recap2">
+<div class="head">
+<p class="eyebrow">Recap</p>
+<h2>The whole flow</h2>
+</div>
+<table class="t">
+<tr><th style="width:18%;">Step</th><th style="width:26%;">Where</th><th>How</th></tr>
+<tr><td><b>Plan</b></td><td>GitHub: Issues</td><td>New issue (#1)</td></tr>
+<tr><td><b>Develop</b></td><td>Laptop</td><td><b>git switch -c feature/1-sqrt</b>, commits</td></tr>
+<tr><td><b>Share</b></td><td>Laptop → GitHub</td><td><b>git push -u origin feature/1-sqrt</b></td></tr>
+<tr><td><b>Propose</b></td><td>GitHub: Pull requests</td><td>Compare &amp; pull request, “Closes #1”</td></tr>
+<tr><td><b>Test</b></td><td>GitHub: Actions</td><td>CI runs pytest on every push</td></tr>
+<tr><td><b>Review</b></td><td>GitHub: Files changed</td><td>Comments on lines</td></tr>
+<tr><td><b>Merge</b></td><td>GitHub: the PR</td><td>Merge button, only when CI is green</td></tr>
+<tr><td><b>Update</b></td><td>Laptop</td><td><b>git switch main</b>, <b>git pull</b></td></tr>
+<tr><td><b>Release</b></td><td>GitHub: Releases</td><td>Draft a new release, tag v1.1.0</td></tr>
+</table>
+<aside>Walk through the table once, pointing back to each moment in the demo.</aside>
+</section>

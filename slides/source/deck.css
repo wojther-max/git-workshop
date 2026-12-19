@@ -105,6 +105,50 @@ table.t th { font-weight: 600; color: var(--soft); text-align: left; }
 .graph .lbl.main { color: var(--ink); }
 .graph .lbl.feat { color: var(--accent); }
 
+/* the demo project */
+.shot { background: #1C1C1E; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; align-items: center; }
+.shot img { width: 340px; height: 546px; object-fit: contain; }
+.file { background: var(--paper); border-radius: 20px; padding: 32px 40px; display: flex; flex-direction: column; gap: 8px; }
+.file .name { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 32px; font-weight: 700; color: var(--accent); }
+.file .desc { font-size: 28px; color: var(--soft); line-height: 1.35; }
+
+/* push / pull between laptop and GitHub */
+.sync { width: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.sync .cmd { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 28px; font-weight: 700; color: var(--accent); }
+.sync x-shape { width: 140px; height: 56px; background: var(--accent); }
+.area.wide { width: 682px; }
+
+/* the team flow */
+.flow { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr; gap: 12px; }
+.fstep { background: var(--paper); border-radius: 20px; padding: 28px 20px; display: flex; flex-direction: column; gap: 12px; }
+.fstep .n { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 700; color: var(--accent); }
+.fstep .name { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 40px; font-weight: 700; line-height: 1.1; color: var(--ink); }
+.fstep .where { font-size: 24px; color: var(--soft); }
+.fstep.gh { background: var(--dark); }
+.fstep.gh .name { color: var(--light); }
+.fstep.gh .where { color: var(--soft-dark); }
+.fstep.gh .n { color: var(--accent-hi); }
+
+/* CI status cards */
+.status { background: var(--paper); border-radius: 20px; padding: 36px 40px; display: flex; flex-direction: column; gap: 16px; }
+.status.fail { border-left: 12px solid var(--bad); }
+.status.ok { border-left: 12px solid var(--good); }
+.status .state { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; font-weight: 700; }
+.status.fail .state { color: var(--bad); }
+.status.ok .state { color: var(--good); }
+.status .desc { font-size: 28px; color: var(--soft); line-height: 1.35; }
+
+/* a GitHub issue, drawn plainly */
+.issue { background: #FFFFFF; border: 2px solid #D8D2C4; border-radius: 20px; padding: 40px 48px; display: flex; flex-direction: column; gap: 20px; }
+.issue .meta { font-size: 24px; font-weight: 600; color: var(--good); }
+.issue .body { font-size: 28px; color: var(--soft); line-height: 1.4; }
+.idea { font-size: 28px; background: var(--paper); border-radius: 12px; padding: 16px 28px; }
+
+/* review comment */
+.comment { background: #FFFFFF; border: 2px solid #D8D2C4; border-radius: 16px; padding: 24px 32px; display: flex; flex-direction: column; gap: 8px; }
+.comment .who { font-size: 24px; font-weight: 600; color: var(--soft); }
+.comment .text { font-size: 28px; color: var(--ink); }
+
 /* motion: staged arrival */
 @keyframes rise {
   from { opacity: 0; transform: translateY(24px); }

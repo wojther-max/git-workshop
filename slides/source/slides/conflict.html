@@ -4,12 +4,12 @@
 <h2>A conflict is a question, not an error</h2>
 </div>
 <div class="row grow" style="gap:56px;">
-<pre class="code sm rise" style="width:1040px;box-sizing:border-box;">def greet(name):
+<pre class="code sm rise" style="width:1040px;box-sizing:border-box;">root = tk.Tk()
 &lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
-    return f"Hi, {name}!"
+root.title("Calculator 1.0")
 =======
-    return f"Hello, {name}! Welcome to the workshop."
-&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/welcome</pre>
+root.title("Workshop Calculator")
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/title</pre>
 <div class="col grow rise" style="--i:1;gap:28px;">
 <p><b>Top:</b> your branch (HEAD)</p>
 <p><b>Bottom:</b> the incoming branch</p>
@@ -18,5 +18,5 @@
 <p class="soft">3. <b>git add</b>, then <b>git commit</b></p>
 </div>
 </div>
-<aside>Demo: on feature/welcome change line 2 to add the workshop welcome and commit. On main change the same line to "Hi" and commit. git merge feature/welcome gives a CONFLICT. Show git status, open the file, explain the markers, resolve to "Hi, {name}! Welcome to the workshop.", run python greet.py, then add and commit. git lg shows the two lines joining. Fallback: ./reset-demo.sh 6.</aside>
+<aside>Demo: on feature/title change the window title to "Workshop Calculator" and commit. On main change the same line to "Calculator 1.0" and commit. git merge feature/title gives a CONFLICT. Show git status, open app.py, explain the markers, resolve to "Workshop Calculator 1.0", run python app.py and look at the window title, then add and commit. git lg shows the two lines joining. Fallback: ./reset-demo.sh 6.</aside>
 </section>

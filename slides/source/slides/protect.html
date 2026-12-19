@@ -1,0 +1,17 @@
+<section id="protect">
+<div class="head">
+<p class="eyebrow">The team flow</p>
+<h2>Protect main with two rules</h2>
+</div>
+<div class="row">
+<div class="status rise" style="flex:1;"><p class="state">Pull request first</p><p class="desc">Nobody pushes to main directly, not even the owner.</p></div>
+<div class="status rise" style="flex:1;--i:1;"><p class="state">Tests must pass</p><p class="desc">The CI check called <b>test</b> has to be green before Merge works.</p></div>
+</div>
+<div class="col rise" style="--i:2;gap:16px;">
+<p class="soft">Settings → Rules → Rulesets → New branch ruleset. Then try it:</p>
+<pre class="code sm">$ git push
+ ! [remote rejected] main -> main (push declined due to repository rule violations)
+   - Changes must be made through a pull request.</pre>
+</div>
+<aside>Click through the ruleset live: name Protect main, enforcement Active, target the default branch, tick Require a pull request (0 approvals) and Require status checks (add test). Then prove it: an empty commit and git push is rejected. Undo locally with git reset --hard origin/main. Backup: protect-main.sh.</aside>
+</section>

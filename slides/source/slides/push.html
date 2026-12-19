@@ -1,0 +1,20 @@
+<section id="push">
+<div class="head">
+<p class="eyebrow">GitHub</p>
+<h2>Put your repo on GitHub</h2>
+</div>
+<div class="row grow" style="gap:56px;">
+<div class="col rise" style="width:640px;gap:28px;">
+<p><b>1.</b> On github.com: <b>+</b> → <b>New repository</b></p>
+<p><b>2.</b> Name it <b>my-calculator</b>, Public</p>
+<p><b>3.</b> Leave it <b>empty</b>: no README, no .gitignore</p>
+<p><b>4.</b> Copy the commands under “…or push an existing repository”</p>
+</div>
+<div class="col grow rise" style="--i:1;">
+<pre class="code sm">git remote add origin &lt;your repo URL&gt;
+git push -u origin main</pre>
+<p class="soft">Refresh the page: your files, your commits, and under <b>Actions</b> the tests already ran.</p>
+</div>
+</div>
+<aside>Demo in the browser, then follow-along #3: students push their own my-calculator. Usual problems: login not set up, "remote origin already exists" (git remote remove origin), or they added a README on GitHub (pull with --allow-unrelated-histories, then push).</aside>
+</section>

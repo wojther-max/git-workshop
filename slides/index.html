@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Git basics workshop</title>
+<title>Git &amp; GitHub workshop</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap">
@@ -114,6 +114,50 @@ table.t th { font-weight: 600; color: var(--soft); text-align: left; }
 .graph .lbl.main { color: var(--ink); }
 .graph .lbl.feat { color: var(--accent); }
 
+/* the demo project */
+.shot { background: #1C1C1E; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; align-items: center; }
+.shot img { width: 340px; height: 546px; object-fit: contain; }
+.file { background: var(--paper); border-radius: 20px; padding: 32px 40px; display: flex; flex-direction: column; gap: 8px; }
+.file .name { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 32px; font-weight: 700; color: var(--accent); }
+.file .desc { font-size: 28px; color: var(--soft); line-height: 1.35; }
+
+/* push / pull between laptop and GitHub */
+.sync { width: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.sync .cmd { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 28px; font-weight: 700; color: var(--accent); }
+.sync x-shape { width: 140px; height: 56px; background: var(--accent); }
+.area.wide { width: 682px; }
+
+/* the team flow */
+.flow { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr; gap: 12px; }
+.fstep { background: var(--paper); border-radius: 20px; padding: 28px 20px; display: flex; flex-direction: column; gap: 12px; }
+.fstep .n { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 24px; font-weight: 700; color: var(--accent); }
+.fstep .name { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 40px; font-weight: 700; line-height: 1.1; color: var(--ink); }
+.fstep .where { font-size: 24px; color: var(--soft); }
+.fstep.gh { background: var(--dark); }
+.fstep.gh .name { color: var(--light); }
+.fstep.gh .where { color: var(--soft-dark); }
+.fstep.gh .n { color: var(--accent-hi); }
+
+/* CI status cards */
+.status { background: var(--paper); border-radius: 20px; padding: 36px 40px; display: flex; flex-direction: column; gap: 16px; }
+.status.fail { border-left: 12px solid var(--bad); }
+.status.ok { border-left: 12px solid var(--good); }
+.status .state { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; font-weight: 700; }
+.status.fail .state { color: var(--bad); }
+.status.ok .state { color: var(--good); }
+.status .desc { font-size: 28px; color: var(--soft); line-height: 1.35; }
+
+/* a GitHub issue, drawn plainly */
+.issue { background: #FFFFFF; border: 2px solid #D8D2C4; border-radius: 20px; padding: 40px 48px; display: flex; flex-direction: column; gap: 20px; }
+.issue .meta { font-size: 24px; font-weight: 600; color: var(--good); }
+.issue .body { font-size: 28px; color: var(--soft); line-height: 1.4; }
+.idea { font-size: 28px; background: var(--paper); border-radius: 12px; padding: 16px 28px; }
+
+/* review comment */
+.comment { background: #FFFFFF; border: 2px solid #D8D2C4; border-radius: 16px; padding: 24px 32px; display: flex; flex-direction: column; gap: 8px; }
+.comment .who { font-size: 24px; font-weight: 600; color: var(--soft); }
+.comment .text { font-size: 28px; color: var(--ink); }
+
 /* motion: staged arrival */
 @keyframes rise {
   from { opacity: 0; transform: translateY(24px); }
@@ -137,6 +181,11 @@ x-shape { display: block; flex: none; }
 x-shape[kind="arrow-right"] { clip-path: polygon(0 30%, 60% 30%, 60% 0, 100% 50%, 60% 100%, 60% 70%, 0 70%); }
 x-shape[kind="arrow-left"]  { clip-path: polygon(100% 30%, 40% 30%, 40% 0, 0 50%, 40% 100%, 40% 70%, 100% 70%); }
 x-shape[kind="ellipse"] { border-radius: 50%; }
+
+/* tables: claude.ai draws its own hairlines and cell padding, a browser doesn't */
+table.t { border-collapse: collapse; }
+table.t th, table.t td { padding: 0.35em 0.6em; text-align: left; border-bottom: 1px solid rgba(21, 32, 46, 0.15); }
+.dark table.t th, .dark table.t td { border-bottom-color: rgba(247, 245, 239, 0.2); }
 
 @page { size: 1920px 1080px; margin: 0; }
 @media print {
@@ -174,11 +223,11 @@ x-shape[kind="ellipse"] { border-radius: 50%; }
 <h2>Sound familiar?</h2>
 </div>
 <div class="row grow center">
-<pre class="code rise" style="width:820px;box-sizing:border-box;">greet.py
-greet_v2.py
-greet_final.py
-greet_final_REALLY.py
-greet_final_REALLY_fixed.py</pre>
+<pre class="code rise" style="width:820px;box-sizing:border-box;">calc.py
+calc_v2.py
+calc_final.py
+calc_final_REALLY.py
+calc_final_REALLY_fixed.py</pre>
 <div class="col grow" style="gap:40px;">
 <p class="lead rise" style="--i:1;">Which one works?</p>
 <p class="lead rise" style="--i:2;">What changed between them?</p>
@@ -220,6 +269,23 @@ greet_final_REALLY_fixed.py</pre>
 <p class="lead soft rise" style="--i:5;">You choose <b>what</b> goes into the next save point. That’s what staging is for.</p>
 <aside>The most important picture of the day. Keep coming back to it. git add moves a change into the waiting room; git commit turns everything in the waiting room into a save point. git status tells you which area each file is in.</aside>
 </section>
+<section id="project">
+<div class="head">
+<p class="eyebrow">Today’s project</p>
+<h2>my-calculator</h2>
+</div>
+<div class="row grow" style="gap:64px;">
+<div class="shot rise">
+<img src="assets/1eac238722e089accb9134f615a7833c.png" alt="The calculator window: a display showing 36, a keypad with C, ÷, the digits 0 to 9, a dot, the operators × − + and =, and two empty places next to C" style="width:340px;height:546px;object-fit:contain;">
+</div>
+<div class="col grow" style="gap:28px;">
+<div class="file rise" style="--i:1;"><p class="name">calc.py</p><p class="desc">The maths: add, subtract, multiply, divide. Plain functions, easy to test.</p></div>
+<div class="file rise" style="--i:2;"><p class="name">app.py</p><p class="desc">The window: the display and the keypad, which call calc.py.</p></div>
+<p class="lead rise" style="--i:3;">See the <b>two free places</b> next to C? We’ll fill them today: <b>xʸ</b> on a branch, <b>√</b> through GitHub.</p>
+</div>
+</div>
+<aside>Run python app.py and press 12 × 3 =. Briefly show calc.py (plain functions) and app.py (builds the window, calls calc). Point at the two empty places in the top row: one gets xʸ in Part 1, the other √ in Part 2.</aside>
+</section>
 <section id="loop">
 <div class="head">
 <p class="eyebrow">The basic loop</p>
@@ -242,7 +308,7 @@ greet_final_REALLY_fixed.py</pre>
 <p class="soft">Run <b>git status</b> after every command. It always tells you where you are and what to do next.</p>
 </div>
 </div>
-<aside>Demo: edit greet.py to ask for the name with input(). Show git diff, then add, then diff again (empty!), then diff --staged, then commit and git lg.</aside>
+<aside>Demo: press 5 ÷ 0 = and show the ZeroDivisionError in the terminal. Copy snapshots/app-v2.py over app.py (it shows Error instead). Show git diff, then add, then diff again (empty!), then diff --staged, then commit "Show Error when dividing by zero" and git lg.</aside>
 </section>
 <section id="try1" class="dark">
 <div class="head">
@@ -250,23 +316,25 @@ greet_final_REALLY_fixed.py</pre>
 <h2>Make your first commit</h2>
 </div>
 <div class="row grow">
-<pre class="code" style="width:1000px;box-sizing:border-box;">mkdir my-greeter
-cd my-greeter
+<pre class="code" style="width:1000px;box-sizing:border-box;">mkdir my-calculator
+cd my-calculator
 git init
-# create greet.py in your editor
+# copy calc.py and app.py from starter/
+python app.py
 git status
-git add greet.py
+git add calc.py app.py
 git status
-git commit -m "Add greeting script"
+git commit -m "Add basic calculator"
 git log</pre>
 <div class="col grow" style="gap:32px;">
 <h3>Stuck?</h3>
 <p class="soft">“Please tell me who you are” → set <b>user.name</b> and <b>user.email</b></p>
 <p class="soft">An editor opened → you forgot <b>-m</b></p>
-<p class="soft">“Not a git repository” → <b>cd my-greeter</b></p>
+<p class="soft">“Not a git repository” → <b>cd my-calculator</b></p>
+<p class="soft">No window → install tkinter (Linux: <b>python3-tk</b>)</p>
 </div>
 </div>
-<aside>Walk around the room. Most common problems: missing user.name or user.email, a commit without -m that opens vim (type :wq and Enter), running commands outside the folder.</aside>
+<aside>Walk around the room. Most common problems: missing user.name or user.email, a commit without -m that opens vim (type :wq and Enter), running commands outside the folder, tkinter missing on Linux.</aside>
 </section>
 <section id="messages">
 <div class="head">
@@ -283,14 +351,14 @@ git log</pre>
 </div>
 <div class="col grow rise" style="--i:1;">
 <p class="verdict good">+ Good</p>
-<p class="msg goodmsg">Ask user for their name</p>
+<p class="msg goodmsg">Show Error when dividing by zero</p>
 <p class="msg goodmsg">Ignore secrets and Python cache</p>
-<p class="msg goodmsg">Fix crash when name is empty</p>
-<p class="msg goodmsg">Add farewell message</p>
+<p class="msg goodmsg">Add power operation</p>
+<p class="msg goodmsg">Add square root button</p>
 </div>
 </div>
 <p class="lead soft rise" style="--i:2;">Rule of thumb: finish the sentence <b>“This commit will…”</b></p>
-<aside>In six months, “fix” tells you nothing. A good message says what the commit does, written as an instruction: “Ask user for their name”.</aside>
+<aside>In six months, “fix” tells you nothing. A good message says what the commit does, written as an instruction: “Show Error when dividing by zero”.</aside>
 </section>
 <section id="undo">
 <div class="head">
@@ -299,14 +367,14 @@ git log</pre>
 </div>
 <table class="t rise" style="font-size:32px;">
 <tr><th style="width:55%;">When…</th><th>Run</th></tr>
-<tr><td>I broke a file and want the last commit back</td><td><b>git restore greet.py</b></td></tr>
-<tr><td>I staged something by mistake</td><td><b>git restore --staged greet.py</b></td></tr>
+<tr><td>I broke a file and want the last commit back</td><td><b>git restore calc.py</b></td></tr>
+<tr><td>I staged something by mistake</td><td><b>git restore --staged calc.py</b></td></tr>
 <tr><td>A file should never be tracked</td><td>add it to <b>.gitignore</b></td></tr>
 <tr><td>I want to see an older version</td><td><b>git show HEAD~1</b></td></tr>
 <tr><td>I don’t know what state I’m in</td><td><b>git status</b></td></tr>
 </table>
 <p class="soft rise" style="--i:1;">Uncommitted changes you <b>restore</b> are gone for good. Committed work is almost never lost.</p>
-<aside>Demo: delete half of greet.py, run it (broken), git restore, run it again (works). Then stage a TODO line and unstage it with restore --staged.</aside>
+<aside>Demo: delete the divide function in calc.py, run python app.py (won't start: AttributeError), git restore calc.py, run it again (works). Then stage a small change and unstage it with git restore --staged calc.py; the change stays in the file until a plain git restore.</aside>
 </section>
 <section id="secrets" class="accent" style="justify-content:center;">
 <p class="eyebrow">Keep secrets out</p>
@@ -317,7 +385,7 @@ git log</pre>
 __pycache__/</pre>
 <p class="lead" style="width:1000px;">List files git should ignore <b>before</b> your first commit.</p>
 </div>
-<aside>Demo: create .env with an API key, git status shows it, add .gitignore, git status no longer shows .env. Commit the .gitignore. Removing a secret from history later is painful, and once it's on GitHub, bots find it within minutes.</aside>
+<aside>Demo: git status shows __pycache__/ (Python made it when app.py imported calc). Create .env with a fake API key, git status shows it too, add .gitignore, git status no longer shows .env. Commit the .gitignore. Removing a secret from history later is painful, and once it's on GitHub, bots find it within minutes.</aside>
 </section>
 <section id="branches">
 <div class="head">
@@ -337,11 +405,11 @@ __pycache__/</pre>
 <circle cx="1560" cy="280" r="24" fill="#15202E"/>
 </svg>
 <p class="lbl main" style="left:40px;top:326px;">main</p>
-<p class="lbl feat" style="left:760px;top:16px;">feature/farewell</p>
+<p class="lbl feat" style="left:760px;top:16px;">feature/power</p>
 <p class="lbl main" style="left:1240px;top:326px;width:200px;">merge</p>
 </div>
 <p class="lead soft rise" style="--i:1;">Experiment on a branch. <b>main</b> stays safe until you <b>merge</b>.</p>
-<aside>Demo: git switch -c feature/farewell, add the farewell function, commit. Switch to main and watch the code disappear in the editor. Switch back, it's there. Then git switch main and git merge feature/farewell.</aside>
+<aside>Demo: git switch -c feature/power. Add power() to calc.py, and put "xʸ" in OPERATIONS and in a free place of the keypad (or copy snapshots/calc-v2.py and app-v3.py). Run it: 2 xʸ 10 = 1024. Commit. Switch to main and watch the code and the button disappear. Switch back, it's there. Then git switch main and git merge feature/power.</aside>
 </section>
 <section id="conflict">
 <div class="head">
@@ -349,12 +417,12 @@ __pycache__/</pre>
 <h2>A conflict is a question, not an error</h2>
 </div>
 <div class="row grow" style="gap:56px;">
-<pre class="code sm rise" style="width:1040px;box-sizing:border-box;">def greet(name):
+<pre class="code sm rise" style="width:1040px;box-sizing:border-box;">root = tk.Tk()
 &lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
-    return f"Hi, {name}!"
+root.title("Calculator 1.0")
 =======
-    return f"Hello, {name}! Welcome to the workshop."
-&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/welcome</pre>
+root.title("Workshop Calculator")
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/title</pre>
 <div class="col grow rise" style="--i:1;gap:28px;">
 <p><b>Top:</b> your branch (HEAD)</p>
 <p><b>Bottom:</b> the incoming branch</p>
@@ -363,7 +431,7 @@ __pycache__/</pre>
 <p class="soft">3. <b>git add</b>, then <b>git commit</b></p>
 </div>
 </div>
-<aside>Demo: on feature/welcome change line 2 to add the workshop welcome and commit. On main change the same line to "Hi" and commit. git merge feature/welcome gives a CONFLICT. Show git status, open the file, explain the markers, resolve to "Hi, {name}! Welcome to the workshop.", run python greet.py, then add and commit. git lg shows the two lines joining. Fallback: ./reset-demo.sh 6.</aside>
+<aside>Demo: on feature/title change the window title to "Workshop Calculator" and commit. On main change the same line to "Calculator 1.0" and commit. git merge feature/title gives a CONFLICT. Show git status, open app.py, explain the markers, resolve to "Workshop Calculator 1.0", run python app.py and look at the window title, then add and commit. git lg shows the two lines joining. Fallback: ./reset-demo.sh 6.</aside>
 </section>
 <section id="cheatsheet">
 <div class="head">
@@ -388,6 +456,207 @@ __pycache__/</pre>
 <h1>From your laptop to GitHub</h1>
 <p class="lead soft" style="width:1300px;">So far everything lives only on your machine. Next we share it and work as a team: issues, pull requests, reviews and automated checks.</p>
 <aside>Bridge to Part 2. Questions so far?</aside>
+</section>
+<section id="github">
+<div class="head">
+<p class="eyebrow">GitHub</p>
+<h2>git is the tool, GitHub is the meeting place</h2>
+</div>
+<div class="areas">
+<div class="area wide rise"><h3>Your laptop</h3><p class="desc">Your copy of the repo. You commit, branch and merge here with <b>git</b>.</p></div>
+<div class="sync rise" style="--i:1;">
+<p class="cmd">git push</p><x-shape kind="arrow-right"></x-shape>
+<x-shape kind="arrow-left"></x-shape><p class="cmd">git pull</p>
+</div>
+<div class="area repo wide rise" style="--i:2;"><h3>GitHub (origin)</h3><p class="desc">A shared copy on a website, plus issues, pull requests, reviews and automatic tests.</p></div>
+</div>
+<p class="lead soft rise" style="--i:3;"><b>push</b> sends your commits up, <b>pull</b> brings others’ commits down, <b>clone</b> copies a repo to a new laptop.</p>
+<aside>git works without GitHub: everything in Part 1 was offline. GitHub is a website that keeps another copy of the repo (a remote, called origin) so a team can work on it together.</aside>
+</section>
+<section id="push">
+<div class="head">
+<p class="eyebrow">GitHub</p>
+<h2>Put your repo on GitHub</h2>
+</div>
+<div class="row grow" style="gap:56px;">
+<div class="col rise" style="width:640px;gap:28px;">
+<p><b>1.</b> On github.com: <b>+</b> → <b>New repository</b></p>
+<p><b>2.</b> Name it <b>my-calculator</b>, Public</p>
+<p><b>3.</b> Leave it <b>empty</b>: no README, no .gitignore</p>
+<p><b>4.</b> Copy the commands under “…or push an existing repository”</p>
+</div>
+<div class="col grow rise" style="--i:1;">
+<pre class="code sm">git remote add origin &lt;your repo URL&gt;
+git push -u origin main</pre>
+<p class="soft">Refresh the page: your files, your commits, and under <b>Actions</b> the tests already ran.</p>
+</div>
+</div>
+<aside>Demo in the browser, then follow-along #3: students push their own my-calculator. Usual problems: login not set up, "remote origin already exists" (git remote remove origin), or they added a README on GitHub (pull with --allow-unrelated-histories, then push).</aside>
+</section>
+<section id="flow">
+<div class="head">
+<p class="eyebrow">The team flow</p>
+<h2>Every change takes the same path</h2>
+</div>
+<div class="flow">
+<div class="fstep gh rise"><p class="n">1</p><p class="name">Issue</p><p class="where">GitHub: plan the work</p></div>
+<div class="fstep rise" style="--i:1;"><p class="n">2</p><p class="name">Branch</p><p class="where">Laptop: write the code</p></div>
+<div class="fstep gh rise" style="--i:2;"><p class="n">3</p><p class="name">Pull request</p><p class="where">GitHub: propose it</p></div>
+<div class="fstep gh rise" style="--i:3;"><p class="n">4</p><p class="name">CI</p><p class="where">GitHub: tests run</p></div>
+<div class="fstep gh rise" style="--i:4;"><p class="n">5</p><p class="name">Review</p><p class="where">GitHub: people check it</p></div>
+<div class="fstep gh rise" style="--i:5;"><p class="n">6</p><p class="name">Merge</p><p class="where">GitHub: into main</p></div>
+<div class="fstep gh rise" style="--i:6;"><p class="n">7</p><p class="name">Release</p><p class="where">GitHub: a version</p></div>
+</div>
+<p class="lead soft rise" style="--i:7;">In a team, nobody pushes straight to <b>main</b>. Every change is planned, reviewed and tested.</p>
+<aside>This is the map for the rest of the session. We take one feature, the square root button, through all seven steps. Only step 2 happens on the laptop; the rest is on the GitHub website.</aside>
+</section>
+<section id="protect">
+<div class="head">
+<p class="eyebrow">The team flow</p>
+<h2>Protect main with two rules</h2>
+</div>
+<div class="row">
+<div class="status rise" style="flex:1;"><p class="state">Pull request first</p><p class="desc">Nobody pushes to main directly, not even the owner.</p></div>
+<div class="status rise" style="flex:1;--i:1;"><p class="state">Tests must pass</p><p class="desc">The CI check called <b>test</b> has to be green before Merge works.</p></div>
+</div>
+<div class="col rise" style="--i:2;gap:16px;">
+<p class="soft">Settings → Rules → Rulesets → New branch ruleset. Then try it:</p>
+<pre class="code sm">$ git push
+ ! [remote rejected] main -> main (push declined due to repository rule violations)
+   - Changes must be made through a pull request.</pre>
+</div>
+<aside>Click through the ruleset live: name Protect main, enforcement Active, target the default branch, tick Require a pull request (0 approvals) and Require status checks (add test). Then prove it: an empty commit and git push is rejected. Undo locally with git reset --hard origin/main. Backup: protect-main.sh.</aside>
+</section>
+<section id="issue">
+<div class="head">
+<p class="eyebrow">Step 1 · Plan</p>
+<h2>Every change starts as an issue</h2>
+</div>
+<div class="row grow" style="gap:56px;align-items:flex-start;">
+<div class="issue rise" style="width:960px;box-sizing:border-box;">
+<p class="meta">Open · #1</p>
+<h3>Add a square root (√) button</h3>
+<p class="body">Users want to calculate √x of the number on the display. Use the free place next to C. A negative number should show Error, not crash.</p>
+</div>
+<div class="col grow rise" style="--i:1;gap:20px;">
+<h3>Your turn · 2 min</h3>
+<p class="soft">Open an issue with your own idea:</p>
+<p class="idea">Add a % button</p>
+<p class="idea">Keyboard support</p>
+<p class="idea">A ± button</p>
+</div>
+</div>
+<aside>Create the issue in the browser: Issues → New issue. It gets #1. Then students open the repo URL from the chat and create their own idea issues; show the list filling up. The pull request later will be #2, because issues and PRs share one numbering.</aside>
+</section>
+<section id="ci">
+<div class="head">
+<p class="eyebrow">Step 4 · CI</p>
+<h2>CI runs the tests on every push</h2>
+</div>
+<div class="row grow" style="gap:56px;">
+<pre class="code sm rise" style="width:820px;box-sizing:border-box;font-size:24px;"># .github/workflows/ci.yml
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+      - run: pip install pytest
+      - run: pytest -v</pre>
+<div class="col grow rise" style="--i:1;gap:32px;">
+<p><b>When:</b> every push to main and every pull request</p>
+<p><b>Where:</b> a clean computer in the cloud</p>
+<p><b>What:</b> runs <b>pytest</b>, which runs every test in test_calc.py</p>
+<p class="soft">All tests pass → green ✓<br>Any test fails → red ✗, and Merge is blocked</p>
+</div>
+</div>
+<aside>CI = continuous integration. Show test_calc.py: plain functions with assert. The job is called test, which is the name the ruleset requires. Show the Actions tab: the first push already ran it, green.</aside>
+</section>
+<section id="redgreen">
+<div class="head">
+<p class="eyebrow">Steps 2–4 · Branch, pull request, CI</p>
+<h2>Tests first: red, then green</h2>
+</div>
+<div class="row">
+<div class="status fail rise" style="flex:1;">
+<p class="verdict">Commit 1 · the tests</p>
+<p class="state">✗ 2 failed</p>
+<p class="desc">calc has no attribute ‘sqrt’ yet.<br>The Merge button is blocked.</p>
+</div>
+<div class="status ok rise" style="flex:1;--i:1;">
+<p class="verdict">Commit 2 · the code</p>
+<p class="state">✓ All passed</p>
+<p class="desc">√ is in the free place on the keypad.<br>The Merge button unlocks.</p>
+</div>
+</div>
+<pre class="code sm rise" style="--i:2;">git switch -c feature/1-sqrt
+git push -u origin feature/1-sqrt     →  Compare &amp; pull request  →  “Closes #1”</pre>
+<aside>Copy snapshots/test_calc-v2.py, run pytest locally (2 failed), commit, push, open the PR from the yellow banner with description Closes #1. CI goes red: click Details. Then copy calc-v3.py and app-v4.py, run the app (16 √ = 4), commit, push. CI turns green. Red is good news: CI caught it before main.</aside>
+</section>
+<section id="review">
+<div class="head">
+<p class="eyebrow">Step 5 · Review</p>
+<h2>Review the code, not the person</h2>
+</div>
+<div class="row grow" style="gap:56px;">
+<div class="col rise" style="width:960px;gap:20px;">
+<pre class="code sm" style="font-size:24px;">+ def sqrt(x):
++     if x &lt; 0:
++         raise ValueError("cannot take the square root…")
++     return math.sqrt(x)</pre>
+<div class="comment"><p class="who">Comment on line 2</p><p class="text">Nice. Does the window show Error for this, or crash?</p></div>
+</div>
+<div class="col grow rise" style="--i:1;gap:28px;">
+<h3>Your turn</h3>
+<p class="soft">Open the pull request → <b>Files changed</b> → hover a line → click the blue <b>+</b> and comment.</p>
+<p class="soft">Ask questions. Suggest. Explain why.</p>
+</div>
+</div>
+<aside>Files changed shows the same red/green diff as git diff. Students comment on lines; answer one live and resolve the conversation. In a real team the ruleset would also require one approval; we use 0 because you can't approve your own PR.</aside>
+</section>
+<section id="merge">
+<div class="head">
+<p class="eyebrow">Steps 6–7 · Merge and release</p>
+<h2>Merge, pull, release</h2>
+</div>
+<div class="cards">
+<div class="card rise"><p class="num">Merge</p><p class="desc">Merge pull request → Confirm. Then Delete branch.</p></div>
+<div class="card rise" style="--i:1;"><p class="num">#1 closes</p><p class="desc">“Closes #1” closed the issue for you.</p></div>
+<div class="card rise" style="--i:2;"><p class="num">Pull</p><p class="desc">On the laptop: <b>git switch main</b>, then <b>git pull</b></p></div>
+<div class="card rise" style="--i:3;"><p class="num">v1.1.0</p><p class="desc">Releases → Draft a new release → tag v1.1.0 → Generate release notes</p></div>
+</div>
+<p class="lead soft rise" style="--i:4;">A <b>tag</b> marks a version, so anyone can get exactly v1.1.0.</p>
+<aside>Merge in the browser and delete the branch. Show Issues: #1 is closed. Actions: CI runs again on main. Then git switch main, git pull, git lg, git branch -d feature/1-sqrt, python app.py shows √ on main. Finally create the release in the browser; the notes list the merged pull request automatically.</aside>
+</section>
+<section id="recap2">
+<div class="head">
+<p class="eyebrow">Recap</p>
+<h2>The whole flow</h2>
+</div>
+<table class="t">
+<tr><th style="width:18%;">Step</th><th style="width:26%;">Where</th><th>How</th></tr>
+<tr><td><b>Plan</b></td><td>GitHub: Issues</td><td>New issue (#1)</td></tr>
+<tr><td><b>Develop</b></td><td>Laptop</td><td><b>git switch -c feature/1-sqrt</b>, commits</td></tr>
+<tr><td><b>Share</b></td><td>Laptop → GitHub</td><td><b>git push -u origin feature/1-sqrt</b></td></tr>
+<tr><td><b>Propose</b></td><td>GitHub: Pull requests</td><td>Compare &amp; pull request, “Closes #1”</td></tr>
+<tr><td><b>Test</b></td><td>GitHub: Actions</td><td>CI runs pytest on every push</td></tr>
+<tr><td><b>Review</b></td><td>GitHub: Files changed</td><td>Comments on lines</td></tr>
+<tr><td><b>Merge</b></td><td>GitHub: the PR</td><td>Merge button, only when CI is green</td></tr>
+<tr><td><b>Update</b></td><td>Laptop</td><td><b>git switch main</b>, <b>git pull</b></td></tr>
+<tr><td><b>Release</b></td><td>GitHub: Releases</td><td>Draft a new release, tag v1.1.0</td></tr>
+</table>
+<aside>Walk through the table once, pointing back to each moment in the demo.</aside>
+</section>
+<section id="finish" class="dark" style="justify-content:center;">
+<p class="eyebrow">Your turn</p>
+<h1>Pick an issue and ship it</h1>
+<p class="lead soft" style="width:1300px;">Choose one of today’s ideas, then take it through the same flow in your own repo: issue, branch, pull request, green CI, merge.</p>
+<p class="lead" style="margin-top:32px;">Questions?</p>
+<aside>Thank everyone. Remind them the starter files and these slides are shared, and that the free keypad places are gone now, so a new button means changing the layout: a good first issue.</aside>
 </section>
 </div>
 <div id="bar"></div>

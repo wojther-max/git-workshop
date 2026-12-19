@@ -1,0 +1,28 @@
+<section id="ci">
+<div class="head">
+<p class="eyebrow">Step 4 · CI</p>
+<h2>CI runs the tests on every push</h2>
+</div>
+<div class="row grow" style="gap:56px;">
+<pre class="code sm rise" style="width:820px;box-sizing:border-box;font-size:24px;"># .github/workflows/ci.yml
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+      - run: pip install pytest
+      - run: pytest -v</pre>
+<div class="col grow rise" style="--i:1;gap:32px;">
+<p><b>When:</b> every push to main and every pull request</p>
+<p><b>Where:</b> a clean computer in the cloud</p>
+<p><b>What:</b> runs <b>pytest</b>, which runs every test in test_calc.py</p>
+<p class="soft">All tests pass → green ✓<br>Any test fails → red ✗, and Merge is blocked</p>
+</div>
+</div>
+<aside>CI = continuous integration. Show test_calc.py: plain functions with assert. The job is called test, which is the name the ruleset requires. Show the Actions tab: the first push already ran it, green.</aside>
+</section>

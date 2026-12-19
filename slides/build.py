@@ -2,13 +2,15 @@
 
     python slides/build.py          # writes slides/index.html
 
-source/ holds the deck as downloaded from claude.ai (deck.json, deck.css, slides/*.html).
+source/ holds the deck as downloaded from claude.ai (deck.json, deck.css, slides/*.html);
+assets/ holds a copy of each picture the deck uses.
 index.html works offline (except the Google Fonts), in any browser:
     → / Space / click   next slide        ←   previous slide
     Home / End          first / last      N   show speaker notes
 Printing it (or headless Chrome --print-to-pdf) gives one 16:9 page per slide.
 """
 import html
+import re
 import json
 from pathlib import Path
 
@@ -17,7 +19,10 @@ SRC = HERE / "source"
 
 deck = json.loads((SRC / "deck.json").read_text())
 deck_css = (SRC / "deck.css").read_text()
-slides = [(SRC / "slides" / f"{sid}.html").read_text().strip() for sid in deck["order"]]
+# Pictures uploaded to the claude.ai deck live at /_blob/<id>; a copy of each is kept in assets/<id>.png
+slides = [(SRC / "slides" / f"{sid}.html").read_text().strip().replace('src="/_blob/', 'src="assets/')
+          for sid in deck["order"]]
+slides = [re.sub(r'src="assets/([0-9a-f]+)"', r'src="assets/\1.png"', s) for s in slides]
 fonts = "\n".join(
     f'<link rel="stylesheet" href="{html.escape(face["href"])}">'
     for face in deck.get("faces", {}).values() if "href" in face
@@ -39,6 +44,11 @@ x-shape { display: block; flex: none; }
 x-shape[kind="arrow-right"] { clip-path: polygon(0 30%, 60% 30%, 60% 0, 100% 50%, 60% 100%, 60% 70%, 0 70%); }
 x-shape[kind="arrow-left"]  { clip-path: polygon(100% 30%, 40% 30%, 40% 0, 0 50%, 40% 100%, 40% 70%, 100% 70%); }
 x-shape[kind="ellipse"] { border-radius: 50%; }
+
+/* tables: claude.ai draws its own hairlines and cell padding, a browser doesn't */
+table.t { border-collapse: collapse; }
+table.t th, table.t td { padding: 0.35em 0.6em; text-align: left; border-bottom: 1px solid rgba(21, 32, 46, 0.15); }
+.dark table.t th, .dark table.t td { border-bottom-color: rgba(247, 245, 239, 0.2); }
 
 @page { size: 1920px 1080px; margin: 0; }
 @media print {

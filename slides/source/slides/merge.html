@@ -1,0 +1,14 @@
+<section id="merge">
+<div class="head">
+<p class="eyebrow">Steps 6–7 · Merge and release</p>
+<h2>Merge, pull, release</h2>
+</div>
+<div class="cards">
+<div class="card rise"><p class="num">Merge</p><p class="desc">Merge pull request → Confirm. Then Delete branch.</p></div>
+<div class="card rise" style="--i:1;"><p class="num">#1 closes</p><p class="desc">“Closes #1” closed the issue for you.</p></div>
+<div class="card rise" style="--i:2;"><p class="num">Pull</p><p class="desc">On the laptop: <b>git switch main</b>, then <b>git pull</b></p></div>
+<div class="card rise" style="--i:3;"><p class="num">v1.1.0</p><p class="desc">Releases → Draft a new release → tag v1.1.0 → Generate release notes</p></div>
+</div>
+<p class="lead soft rise" style="--i:4;">A <b>tag</b> marks a version, so anyone can get exactly v1.1.0.</p>
+<aside>Merge in the browser and delete the branch. Show Issues: #1 is closed. Actions: CI runs again on main. Then git switch main, git pull, git lg, git branch -d feature/1-sqrt, python app.py shows √ on main. Finally create the release in the browser; the notes list the merged pull request automatically.</aside>
+</section>
